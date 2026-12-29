@@ -11,7 +11,7 @@ export function QuotaRings({ outer, inner, size = 24, provider, hints, onClick }
   inner: number | null;
   size?: number;
   provider?: AgentProvider;
-  hints?: readonly [string, string];
+  hints?: readonly string[];
   onClick?: () => void;
 }) {
   // A balance has no separate windows, so both arcs carry the same line: say it once.

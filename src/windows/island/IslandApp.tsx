@@ -220,7 +220,7 @@ export function IslandApp() {
     agentShowActivity: settings.agentShowActivity,
     agentListHeight,
     fontScale: settings.islandFontPercent / 100,
-    agentUsageLines: settings.agentShowUsage ? usageLineCount(agentUsages) : 0,
+    agentUsageLines: Math.max(1, settings.agentShowUsage ? usageLineCount(agentUsages) : 0),
     agentAlertRowHeight: agentCardHeight,
     settingsContentHeight,
     shelfItems: fileShelf.items.length,
@@ -338,7 +338,7 @@ export function IslandApp() {
         lyricsSettings={settings}
         pageBar={pageBar}
         pageButtonStyle={settings.pageButtonStyle}
-        agentSession={peekedAgent ?? agentSession}
+        agentSession={peekedAgent ?? agentSession} agentLogos={[...runningAgents.flatMap((a) => a.session ? [a.session] : []), ...(agentSession?.phase === "waiting" && !runningAgents.some((a) => a.session?.label === agentSession.label) ? [agentSession] : [])]}
         activeAgentSessionCount={activeAgentSessionCount}
         mediaState={media.mediaState}
         agentVisualState={agentVisualState}

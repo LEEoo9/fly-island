@@ -16,6 +16,7 @@ import { useWindowDragGesture } from "./useWindowDragGesture";
 import type { IslandFeatures } from "./features";
 import type { IslandPage } from "./types";
 import { IslandPageButton, type PageAttention } from "./IslandPageButton";
+import { FiclashHeaderTab } from "../../features/agent-status/FiclashCard";
 import { PageDrawerPopover } from "./PageDrawerPopover";
 import { usePageDrawer } from "./usePageDrawer";
 import "./IslandHeader.css";
@@ -222,7 +223,10 @@ export function IslandHeader({
       >
         {agentInRow && agent}
         {labeled && (!agentInRow || showTitle) && title}
-        {pageBar.bar.map((dot) => renderDot(dot))}
+        {pageBar.bar.flatMap((dot) => dot === "qq"
+          ? [renderDot(dot), <FiclashHeaderTab key="ficlash" styleMode={pageButtonStyle} />]
+          : [renderDot(dot)])}
+        {!pageBar.bar.includes("qq") && <FiclashHeaderTab styleMode={pageButtonStyle} />}
         {pageBar.hasDrawer && <IslandPageButton ref={drawer.triggerRef} idForPage="drawer" kind="drawer" Icon={DRAWER_ICON}
           label={t.island.drawer} styleMode={labeled ? "iconLabel" : "icon"} active={drawer.open || drawerActive || dragOverZone === "drawer"}
           attention={pageBar.drawer.some((dot) => attention(dot)) ? "update" : undefined}

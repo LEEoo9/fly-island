@@ -1,5 +1,5 @@
 import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
-import { Bot, Inbox } from "lucide-react";
+import { Bot, Inbox, Zap } from "lucide-react";
 import type { BatteryPowerEstimate } from "../../features/battery/powerEstimate";
 import type { BatterySnapshot } from "../../features/battery/snapshot";
 import type { BatteryDisplayMode, BatteryReadoutStyle } from "../../features/battery/preferences";
@@ -83,6 +83,7 @@ type IslandCollapsedBarProps = {
   collapsedCover: string | null;
   lyricsSettings: LyricsSettings & { lyricsOffsetMs: number };
   agentSession: AgentSession | null;
+  agentLogos?: AgentSession[];
   /** Agent sessions still working, or zero when the AI Agent switch is off. */
   agentSessionCount: number;
   mediaState: MediaState;
@@ -138,6 +139,7 @@ export function IslandCollapsedBar({
   collapsedCover,
   lyricsSettings,
   agentSession,
+  agentLogos = [],
   agentSessionCount,
   mediaState,
   showMusic,
@@ -281,11 +283,14 @@ export function IslandCollapsedBar({
             {showCollapsedText && shownAgent && (
               <span className="island__agent-session" key={`${shownAgent.label}:${shownAgent.title}`}>
                 {showTitle && <span className="island__agent-session-separator">·</span>}
-                {shownAgent.provider ? (
-                  <AgentProviderIcon provider={shownAgent.provider} pluginId={shownAgent.pluginId} size={16} />
-                ) : (
-                  <Bot className="island__agent-session-bot" size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
-                )}
+                <span className="island__agent-logos" aria-hidden="true">
+                  {(agentLogos.length ? agentLogos : [shownAgent]).slice(0, 4).map((logo, index) => (
+                    <span key={`${logo.label}:${index}`} className={`island__agent-logo island__agent-logo--${logo.phase ?? "running"}`}>
+                      {logo.sourceId === "muse" ? <Zap size={13} strokeWidth={2.4} fill="currentColor" />
+                        : logo.provider ? <AgentProviderIcon provider={logo.provider} pluginId={logo.pluginId} size={15} />
+                        : <Bot size={15} strokeWidth={1.5} absoluteStrokeWidth />}
+                    </span>))}
+                </span>
                 <span className="island__agent-session-title">{shownAgent.title}</span>
               </span>
             )}

@@ -335,3 +335,39 @@
   outline: 2px solid var(--color-focus-ring-soft);
   border-radius: var(--corner-sm);
 }
+
+/* Working AIs' logos beside the status light: a soft breathing halo while
+   running, red while waiting on the user; gone when idle (no logos). */
+.island__agent-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.island__agent-logo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #7cc4ff;
+  background: rgb(124 196 255 / 14%);
+  box-shadow: 0 0 0 1px rgb(124 196 255 / 35%), 0 0 10px rgb(124 196 255 / 35%);
+  animation: islandAgentLogoBreathe 2.4s ease-in-out infinite;
+}
+
+.island__agent-logo--waiting {
+  color: #ff8a7a;
+  background: rgb(247 95 79 / 16%);
+  box-shadow: 0 0 0 1px rgb(247 95 79 / 45%), 0 0 10px rgb(247 95 79 / 45%);
+  animation-duration: 1.2s;
+}
+
+@keyframes islandAgentLogoBreathe {
+  50% { box-shadow: 0 0 0 1px rgb(124 196 255 / 55%), 0 0 16px rgb(124 196 255 / 55%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island__agent-logo { animation: none; }
+}

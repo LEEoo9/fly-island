@@ -27,7 +27,7 @@ const EMPTY_SOURCE_USAGE: Record<"claudeCode" | "codex" | "kimiCode" | "zcode" |
  * Balances reuse the shape without inventing a percentage denominator.
  * Any source ticked in settings stays visible with dim unknown arcs even when unreadable/expired.
  */
-export function AgentQuotaRings({ usages: given }: { usages?: AgentUsages }) {
+export function AgentQuotaRings({ usages: given, showUsage = true, children }: { usages?: AgentUsages; showUsage?: boolean; children?: React.ReactNode }) {
   const text = useTranslation().agent.usage;
   const own = useAgentUsages(given === undefined);
   const usages = given ?? own;
@@ -44,23 +44,24 @@ export function AgentQuotaRings({ usages: given }: { usages?: AgentUsages }) {
     const resolved = usage ?? (keepEmpty ? EMPTY_SOURCE_USAGE[provider] : null);
     return resolved && quotaRings(resolved, keepEmpty) !== null ? [[provider, resolved, keepEmpty]] : [];
   });
-  if (usageLineCount(usages) === 0) return null;
+  if (!children && (!showUsage || usageLineCount(usages) === 0)) return null;
   const showDsh = Boolean(usages.dsh?.wallets.length);
   const showRelay = Boolean(usages.relay?.accounts.length);
   const workbuddyNeedsLogin = enabled.has("workbuddy")
     && (usages.workbuddyStatus === "loginRequired" || usages.workbuddyStatus === "signedOut");
   return (
     <div className="agent-quota">
-      {shown.map(([provider, usage, keepEmpty]) => <AgentQuota key={provider} provider={provider} usage={usage} now={usages.readAt} keepEmpty={keepEmpty} />)}
-      {showDsh && usages.dsh ? <DshQuotaRing usage={usages.dsh} now={usages.readAt} />
-        : usages.dshProblem ? <DshProblemNote problem={usages.dshProblem} />
-          : enabled.has("dsh") && <QuotaRingPair provider="dsh" outer={null} inner={null} label={text.rings(text.dshLabel, [])} hints={[text.ringUnknown(text.dshLabel), text.ringUnknown(text.dshLabel)]} />}
-      {usages.workbuddy ? <WorkbuddyQuotaRing usage={usages.workbuddy} now={Math.max(usages.readAt, usages.workbuddy.updatedAt)} />
-        : workbuddyNeedsLogin ? <WorkbuddyLoginPrompt status={usages.workbuddyStatus === "signedOut" ? "signedOut" : "loginRequired"} />
-          : enabled.has("workbuddy") && <QuotaRingPair provider="workbuddy" outer={null} inner={null} label={text.rings(text.workbuddy.label, [])} hints={[text.ringUnknown(text.workbuddy.label), text.ringUnknown(text.workbuddy.label)]} />}
-      {showRelay && usages.relay ? <RelayQuotaRings usage={usages.relay} now={usages.readAt} />
-        : enabled.has("relay") && <QuotaRingPair provider="relay" outer={null} inner={null} label={text.rings(text.relay.source, [])} hints={[text.ringUnknown(text.relay.source), text.ringUnknown(text.relay.source)]} />}
-      <PluginQuotaRings items={usages.plugins ?? []} />
+      {showUsage && shown.map(([provider, usage, keepEmpty]) => <AgentQuota key={provider} provider={provider} usage={usage} now={usages.readAt} keepEmpty={keepEmpty} />)}
+      {showUsage && showDsh && usages.dsh ? <DshQuotaRing usage={usages.dsh} now={usages.readAt} />
+        : showUsage && usages.dshProblem ? <DshProblemNote problem={usages.dshProblem} />
+          : showUsage && enabled.has("dsh") && <QuotaRingPair provider="dsh" outer={null} inner={null} label={text.rings(text.dshLabel, [])} hints={[text.ringUnknown(text.dshLabel), text.ringUnknown(text.dshLabel)]} />}
+      {showUsage && usages.workbuddy ? <WorkbuddyQuotaRing usage={usages.workbuddy} now={Math.max(usages.readAt, usages.workbuddy.updatedAt)} />
+        : showUsage && workbuddyNeedsLogin ? <WorkbuddyLoginPrompt status={usages.workbuddyStatus === "signedOut" ? "signedOut" : "loginRequired"} />
+          : showUsage && enabled.has("workbuddy") && <QuotaRingPair provider="workbuddy" outer={null} inner={null} label={text.rings(text.workbuddy.label, [])} hints={[text.ringUnknown(text.workbuddy.label), text.ringUnknown(text.workbuddy.label)]} />}
+      {showUsage && showRelay && usages.relay ? <RelayQuotaRings usage={usages.relay} now={usages.readAt} />
+        : showUsage && enabled.has("relay") && <QuotaRingPair provider="relay" outer={null} inner={null} label={text.rings(text.relay.source, [])} hints={[text.ringUnknown(text.relay.source), text.ringUnknown(text.relay.source)]} />}
+      {showUsage && <PluginQuotaRings items={usages.plugins ?? []} />}
+      {children}
     </div>
   );
 }

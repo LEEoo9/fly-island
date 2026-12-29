@@ -159,36 +159,36 @@ test("getExpandedIslandHeight sizes the Agent page from measured or estimated co
   const eightFolded = Array.from({ length: 8 }, (_, index) =>
     makeSession(String(index + 1), { updatedAt: 1000 - index * 100 }),
   );
-  // Chrome (78) + 1 quota row (30) + Muse + FIclash rows (76) + actual visible list height.
+  // Chrome (78) + 1 quota row (30) + Muse in quota row, FIclash in header + actual visible list height.
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded, agentSessionGroup: "none" })),
-    78 + 30 + 76 + 150,
+    78 + 30 + 150,
   );
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded.slice(0, 1), agentSessionGroup: "none" })),
-    78 + 30 + 76 + 36,
+    78 + 30 + 36,
   );
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded.slice(0, 3), agentSessionGroup: "none" })),
-    78 + 30 + 76 + 112,
+    78 + 30 + 112,
   );
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: eightFolded, agentSessionGroup: "none" })),
-    78 + 30 + 76 + 150,
+    78 + 30 + 150,
   );
   // Measured DOM height takes precedence over estimate (rounded up) when sessions > 0.
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded, agentSessionGroup: "none", agentListHeight: 173.2 })),
-    78 + 30 + 76 + 174,
+    78 + 30 + 174,
   );
   // Zero sessions ignore any stale measured list height and return the empty-state height.
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessionCount: 0, agentSessions: [], agentListHeight: 240 })),
-    78 + 30 + 76 + 118,
+    78 + 30 + 118,
   );
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessionCount: 0, agentSessions: [], agentUsageLines: 0, agentListHeight: 240 })),
-    78 + 76 + 118,
+    78 + 118,
   );
   // Alert / approval cards override the session list height.
   assert.equal(
@@ -198,11 +198,11 @@ test("getExpandedIslandHeight sizes the Agent page from measured or estimated co
   // Cards and compact views work with measured or estimated height.
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded, agentSessionView: "cards", agentSessionGroup: "none", agentUsageLines: 0 })),
-    78 + 76 + 4 * 62 + 3 * 6,
+    78 + 4 * 62 + 3 * 6,
   );
   assert.equal(
     getExpandedIslandHeight(baseExpandedInput({ agentSessions: fiveFolded, agentSessionView: "compact", agentSessionGroup: "none", agentUsageLines: 0 })),
-    78 + 76 + 4 * 34 + 3 * 4,
+    78 + 4 * 34 + 3 * 4,
   );
   // Invalid or non-positive measured heights fall back cleanly to the row formula.
   assert.equal(getAgentPageExpandedHeight(4, 1, "list", 1, 5, 0), getAgentPageExpandedHeight(4, 1, "list", 1, 5));

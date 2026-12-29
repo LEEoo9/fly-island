@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Zap } from "lucide-react";
 import { useTranslation } from "../../i18n";
 import { getMuseStatus, type MuseStatus } from "./muse/api";
 import { QuotaRings } from "./QuotaRings";
@@ -6,9 +7,11 @@ import "./MuseStatusCard.css";
 
 const POLL_MS = 30_000;
 
-/** Muse （宙斯）: weekly-usage ring, state light and one-line status, fed by
-    muse-status.json in the app data directory (see muse_status.rs). A missing
-    or stale file reads offline and the card stays grey, never an error. */
+/** Muse （宙斯） as one ring in the quota row, beside the other AI tools:
+    usage arcs around the logo, a state dot on the corner, and the working
+    state, current task and usage on hover or focus. Fed by muse-status.json
+    in the app data directory (see muse_status.rs); a missing or stale file
+    reads offline and the ring stays grey, never an error. */
 export function MuseStatusCard() {
   const text = useTranslation().agent.muse;
   const [status, setStatus] = useState<MuseStatus | null>(null);
@@ -27,33 +30,28 @@ export function MuseStatusCard() {
 
   const state = status?.online ? status.state : "offline";
   const left = status?.online && status.usagePercent !== null ? 100 - status.usagePercent : null;
-  const hints: [string, string] = [
+  const hints = [
+    `${text.name} · ${text[state]}`,
+    status?.statusText,
     status?.online && status.usagePercent !== null
-      ? text.weeklyUsed(Math.round(status.usagePercent))
+      ? [text.weeklyUsed(Math.round(status.usagePercent)),
+        status.usageResetAt ? text.resetsAt(formatReset(status.usageResetAt)) : null].filter(Boolean).join(" · ")
       : text.offline,
-    status?.statusText ?? text[state],
-  ];
-  const detail = [
-    status?.online && status.usagePercent !== null ? text.weeklyUsed(Math.round(status.usagePercent)) : null,
-    status?.usageResetAt ? text.resetsAt(formatReset(status.usageResetAt)) : null,
     status?.extraTokensRemaining !== null && status?.extraTokensRemaining !== undefined
       ? text.extraTokens(formatTokens(status.extraTokensRemaining))
       : null,
-  ].filter(Boolean).join(" · ");
+  ].filter((line): line is string => Boolean(line));
 
   return (
-    <div className={`muse-status muse-status--${state}`}>
-      <QuotaRings outer={left} inner={left} hints={hints} />
-      <span className="muse-status__dot" aria-hidden="true" />
-      <span className="muse-status__body">
-        <span className="muse-status__line">
-          <strong>{text.name}</strong>
-          <span>{text[state]}</span>
-          {status?.statusText && <span className="muse-status__task">{status.statusText}</span>}
+    <span className={`agent-quota__agent muse-ring muse-ring--${state}`} role="group" aria-label={hints.join(", ")}>
+      <span className="muse-ring__wrap">
+        <QuotaRings outer={left} inner={left} hints={hints} />
+        <span className="muse-ring__logo" aria-hidden="true">
+          <Zap size={13} strokeWidth={2.4} fill="currentColor" />
         </span>
-        {detail && <span className="muse-status__detail">{detail}</span>}
+        <span className="muse-ring__dot" aria-hidden="true" />
       </span>
-    </div>
+    </span>
   );
 }
 

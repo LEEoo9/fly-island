@@ -11,6 +11,9 @@ export type AgentSession = {
   /** Who is working, e.g. "Claude Code" or a reported source's name. */
   label: string;
   title: string;
+  /** External source id (e.g. "muse"), so the island can draw its logo. */
+  sourceId?: string;
+  phase?: "running" | "waiting";
 };
 
 type Candidate = { key: string; session: AgentSession; running: boolean; updatedAt: number; startedAt: number };
@@ -32,6 +35,7 @@ function candidates(sessions: AgentSessionSummary[], others: ExternalAgentStatus
       provider: summary.provider,
       ...(summary.pluginId ? { pluginId: summary.pluginId } : {}),
       label: AGENT_PROVIDER_LABELS[summary.provider],
+      phase: isSessionWaiting(summary) ? "waiting" as const : "running" as const,
       title: (summary.title ?? sessionProject(summary.cwd) ?? "").trim(),
     },
     updatedAt: summary.updatedAt,
@@ -40,7 +44,7 @@ function candidates(sessions: AgentSessionSummary[], others: ExternalAgentStatus
     key: `other:${other.id}`,
     running: other.phase === "running",
     startedAt: other.updatedAt,
-    session: { provider: null, label: other.name, title: (other.title ?? "").trim() },
+    session: { provider: null, label: other.name, title: (other.title ?? "").trim(), sourceId: other.id, phase: other.phase === "waiting" ? "waiting" as const : "running" as const },
     updatedAt: other.updatedAt,
   }));
   return [...fromSessions, ...fromOthers];

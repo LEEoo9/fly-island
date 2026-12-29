@@ -1,22 +1,63 @@
-/* The FIclash row under the Muse row. Height 32 plus 6 below, counted with
-   the Muse row in AGENT_MUSE_HEIGHT (windows/island/layout.ts). The settings
-   form overlays the rows below instead of growing the island. */
-.ficlash {
+/* FIclash tab in the island's top bar (after Messages) and its popover.
+   The popover is solid dark and sits above the page below the header. */
+.ficlash-tab {
   position: relative;
   flex: none;
-  height: 32px;
-  margin: 0 6px 6px;
+  display: inline-flex;
+}
+
+.dot-button--ficlash {
+  --dot-color: #7cc4ff;
+  --dot-glow: rgba(124, 196, 255, 0.46);
+}
+
+.ficlash-tab__dot {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8a8f98;
+  pointer-events: none;
+}
+
+.ficlash-tab__dot--on { background: #3ecf6e; }
+
+.ficlash-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
-  color: var(--text-3);
+  min-width: 280px;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  background: #1c1e24;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 55%);
+  color: #f4f4f6;
   font-size: calc(12px * var(--island-font-scale, 1));
   font-weight: var(--island-text-weight-secondary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.ficlash--offline { opacity: 0.55; }
+.ficlash-pop__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ficlash-pop__node {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgb(244 244 246 / 72%);
+}
 
 .ficlash__dot {
   flex: none;
@@ -26,30 +67,23 @@
   background: #3ecf6e;
 }
 
-.ficlash--offline .ficlash__dot { background: #8a8f98; }
-
-.ficlash__node {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.ficlash__dot--off { background: #8a8f98; }
 
 .ficlash__modes {
-  flex: none;
   display: inline-flex;
   gap: 2px;
   padding: 2px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text-3) 14%, transparent);
+  background: rgb(255 255 255 / 10%);
+  align-self: flex-start;
 }
 
 .ficlash__mode {
   border: 0;
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 3px 14px;
   background: transparent;
-  color: inherit;
+  color: #f4f4f6;
   font: inherit;
   cursor: pointer;
 }
@@ -59,7 +93,7 @@
   color: #fff;
 }
 
-.ficlash__mode:disabled { cursor: default; opacity: 0.6; }
+.ficlash__mode:disabled { cursor: default; opacity: 0.45; }
 .ficlash__mode:focus-visible, .ficlash__gear:focus-visible { outline: 2px solid #4f8ff7; outline-offset: 1px; }
 
 .ficlash__gear {
@@ -67,38 +101,32 @@
   border: 0;
   padding: 4px;
   background: transparent;
-  color: inherit;
+  color: #f4f4f6;
   cursor: pointer;
   display: inline-flex;
 }
 
 .ficlash__form {
-  position: absolute;
-  top: 34px;
-  right: 0;
-  z-index: 5;
   display: flex;
   gap: 6px;
-  padding: 8px;
-  border-radius: 10px;
-  background: var(--island-surface, #1c1e24);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
 .ficlash__form input {
   width: 150px;
-  border: 1px solid color-mix(in srgb, var(--text-3) 35%, transparent);
+  border: 1px solid rgb(255 255 255 / 28%);
   border-radius: 6px;
-  padding: 4px 8px;
-  background: transparent;
-  color: inherit;
+  padding: 5px 8px;
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
   font: inherit;
 }
 
-.ficlash__form button {
+.ficlash__form input::placeholder { color: rgb(244 244 246 / 55%); }
+
+.ficlash__save {
   border: 0;
   border-radius: 6px;
-  padding: 4px 12px;
+  padding: 5px 14px;
   background: #4f8ff7;
   color: #fff;
   font: inherit;

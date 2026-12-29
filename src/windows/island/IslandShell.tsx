@@ -103,6 +103,7 @@ type IslandShellProps = {
   pageButtonStyle: PageButtonStyle;
   /** Running agent session shown in place of the todo, or null. */
   agentSession: AgentSession | null;
+  agentLogos?: AgentSession[];
   /** Agent sessions still working, displayed while the AI Agent switch is on. */
   activeAgentSessionCount: number;
   mediaState: MediaState;
@@ -190,6 +191,7 @@ export function IslandShell({
   pageBar,
   pageButtonStyle,
   agentSession,
+  agentLogos,
   activeAgentSessionCount,
   mediaState,
   agentVisualState,
@@ -344,6 +346,7 @@ export function IslandShell({
             collapsedCover={collapsedCover}
             lyricsSettings={lyricsSettings}
             agentSession={agentSession}
+            agentLogos={agentLogos}
             agentSessionCount={features.agents ? activeAgentSessionCount : 0}
             mediaState={mediaState}
             showMusic={features.music}

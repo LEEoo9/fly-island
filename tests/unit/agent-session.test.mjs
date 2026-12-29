@@ -18,7 +18,7 @@ function session(overrides = {}) {
 
 test("a running session from the session list is picked", () => {
   assert.deepEqual(pickAgentSession([session()]), {
-    provider: "claudeCode", label: "Claude Code", title: "设置界面完善思路",
+    provider: "claudeCode", label: "Claude Code", phase: "running", title: "设置界面完善思路",
   });
 });
 
@@ -69,7 +69,7 @@ test("the newest running session wins over both older running sessions and newer
 
 test("running reports from plugins or the local API are named by their own name", () => {
   const report = { id: "local-api/aider", name: "Aider", phase: "running", title: "Refactor parser", updatedAt: 10 };
-  assert.deepEqual(pickAgentSession([], [report]), { provider: null, label: "Aider", title: "Refactor parser" });
+  assert.deepEqual(pickAgentSession([], [report]), { provider: null, label: "Aider", title: "Refactor parser", sourceId: "local-api/aider", phase: "running" });
   const waiting = { ...report, phase: "waiting" };
   assert.equal(pickAgentSession([], [waiting])?.title, report.title);
   assert.equal(getAgentVisualState({ ...DEFAULT_AGENT_STATUS, others: [waiting] }), "waiting");

@@ -435,3 +435,9 @@
     transform: none !important;
   }
 }
+
+/* Names are already on the labeled bar, so no hover name tip there. */
+.island__header--icon-label .dot-button::after,
+.island__header--icon-label .island__agent-button::after {
+  content: none;
+}
