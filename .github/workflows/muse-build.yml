@@ -25,7 +25,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Rust tests
-        run: cargo test --manifest-path src-tauri/Cargo.toml
+        run: |
+          cargo build --manifest-path plugins/example-hello/Cargo.toml
+          cargo test --manifest-path src-tauri/Cargo.toml
       - name: Build installer
         run: pnpm tauri build
       - uses: actions/upload-artifact@v4
