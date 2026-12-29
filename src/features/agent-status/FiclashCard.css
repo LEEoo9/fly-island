@@ -1,0 +1,106 @@
+/* The FIclash row under the Muse row. Height 32 plus 6 below, counted with
+   the Muse row in AGENT_MUSE_HEIGHT (windows/island/layout.ts). The settings
+   form overlays the rows below instead of growing the island. */
+.ficlash {
+  position: relative;
+  flex: none;
+  height: 32px;
+  margin: 0 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  font-size: calc(12px * var(--island-font-scale, 1));
+  font-weight: var(--island-text-weight-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ficlash--offline { opacity: 0.55; }
+
+.ficlash__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ecf6e;
+}
+
+.ficlash--offline .ficlash__dot { background: #8a8f98; }
+
+.ficlash__node {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ficlash__modes {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-3) 14%, transparent);
+}
+
+.ficlash__mode {
+  border: 0;
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ficlash__mode--on {
+  background: #4f8ff7;
+  color: #fff;
+}
+
+.ficlash__mode:disabled { cursor: default; opacity: 0.6; }
+.ficlash__mode:focus-visible, .ficlash__gear:focus-visible { outline: 2px solid #4f8ff7; outline-offset: 1px; }
+
+.ficlash__gear {
+  flex: none;
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.ficlash__form {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--island-surface, #1c1e24);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+.ficlash__form input {
+  width: 150px;
+  border: 1px solid color-mix(in srgb, var(--text-3) 35%, transparent);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.ficlash__form button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 12px;
+  background: #4f8ff7;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}

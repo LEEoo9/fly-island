@@ -139,6 +139,30 @@ export type AgentText = {
   };
   /** The body of a phone push (roadmap B6.5.5); the title is the session's name. */
   push: Record<"waiting" | "completed" | "failed", (agent: string) => string>;
+  /** The Muse （宙斯） card on the Agent page, fed by muse-status.json. */
+  muse: {
+    name: string;
+    offline: string;
+    working: string;
+    waiting: string;
+    idle: string;
+    weeklyUsed: (used: number) => string;
+    resetsAt: (time: string) => string;
+    extraTokens: (tokens: string) => string;
+  };
+  /** The FIclash row on the Agent page (mihomo external controller). */
+  ficlash: {
+    name: string;
+    offline: string;
+    rule: string;
+    direct: string;
+    global: string;
+    delay: (ms: number) => string;
+    settings: string;
+    apiUrl: string;
+    secret: string;
+    save: string;
+  };
 };
 
 export const zhCN: AgentText = {
@@ -290,6 +314,28 @@ export const zhCN: AgentText = {
     completed: (agent) => `${agent} 完成了这一轮`,
     failed: (agent) => `${agent} 出错了`,
   },
+  muse: {
+    name: "宙斯",
+    offline: "离线",
+    working: "工作中",
+    waiting: "等你回复",
+    idle: "空闲",
+    weeklyUsed: (used) => `周额度已用 ${used}%`,
+    resetsAt: (time) => `${time} 重置`,
+    extraTokens: (tokens) => `额外符元剩 ${tokens}`,
+  },
+  ficlash: {
+    name: "FIclash",
+    offline: "离线",
+    rule: "规则",
+    direct: "直连",
+    global: "全局",
+    delay: (ms) => `${ms}ms`,
+    settings: "FIclash 设置",
+    apiUrl: "外部控制地址",
+    secret: "Secret",
+    save: "保存",
+  },
 };
 
 export const en: AgentText = {
@@ -439,5 +485,27 @@ export const en: AgentText = {
     waiting: (agent) => `${agent} is waiting for your approval or answer`,
     completed: (agent) => `${agent} finished its turn`,
     failed: (agent) => `${agent} failed`,
+  },
+  muse: {
+    name: "Zeus",
+    offline: "Offline",
+    working: "Working",
+    waiting: "Waiting for you",
+    idle: "Idle",
+    weeklyUsed: (used) => `Weekly limit ${used}% used`,
+    resetsAt: (time) => `Resets ${time}`,
+    extraTokens: (tokens) => `${tokens} extra tokens left`,
+  },
+  ficlash: {
+    name: "FIclash",
+    offline: "Offline",
+    rule: "Rule",
+    direct: "Direct",
+    global: "Global",
+    delay: (ms) => `${ms}ms`,
+    settings: "FIclash settings",
+    apiUrl: "Controller address",
+    secret: "Secret",
+    save: "Save",
   },
 };

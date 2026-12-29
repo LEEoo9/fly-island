@@ -1,0 +1,58 @@
+/* The Muse （宙斯） row above the session list. Its height (32 plus 6 below) is
+   part of the Agent page's chrome in getAgentPageExpandedHeight
+   (windows/island/layout.ts, AGENT_MUSE_HEIGHT): keep the two in step. */
+.muse-status {
+  flex: none;
+  height: 32px;
+  margin: 0 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  --quota-base: #7cc4ff;
+  --quota-color: color-mix(in srgb, var(--quota-base) 75%, rgb(var(--agent-ink, 241, 240, 246)));
+  color: var(--text-3);
+  font-size: calc(12px * var(--island-font-scale, 1));
+  font-weight: var(--island-text-weight-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.muse-status__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a8f98;
+}
+
+.muse-status--working .muse-status__dot { background: #4f8ff7; }
+.muse-status--waiting .muse-status__dot { background: #f75f4f; }
+.muse-status--idle .muse-status__dot { background: #3ecf6e; }
+.muse-status--offline { opacity: 0.55; }
+
+.muse-status__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.muse-status__line {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  overflow: hidden;
+}
+
+.muse-status__task {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muse-status__detail {
+  color: var(--text-4, var(--text-3));
+  font-size: calc(11px * var(--island-font-scale, 1));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

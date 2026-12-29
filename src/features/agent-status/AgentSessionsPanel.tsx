@@ -8,6 +8,8 @@ import type { AgentArchiveMotion, AgentCardEffects, AgentHostDisplay, AgentSessi
 import { AgentSessionCard } from "./AgentSessionCard";
 import { AgentProviderIcon } from "./AgentProviderIcon";
 import { AgentQuotaRings } from "./AgentQuotaRings";
+import { MuseStatusCard } from "./MuseStatusCard";
+import { FiclashCard } from "./FiclashCard";
 import type { AgentUsages } from "./usage";
 import { focusAgentWindow, type AgentSessionSummary } from "./api";
 import { arrangeSessions, isActivePhase, minutesAgo, modelLabel, sessionProject } from "./sessionList";
@@ -190,6 +192,8 @@ export function AgentSessionsPanel({
     return (
       <section className="agent-sessions" aria-label={t.agent.sessions.title}>
         {showUsage && <AgentQuotaRings usages={usages} />}
+        <MuseStatusCard />
+        <FiclashCard />
         <div className="agent-sessions__empty">
           <strong>{t.agent.sessions.empty}</strong>
           <span>{t.agent.sessions.emptyHint}</span>
@@ -202,6 +206,8 @@ export function AgentSessionsPanel({
   return (
     <section className="agent-sessions" aria-label={t.agent.sessions.title}>
       {showUsage && <AgentQuotaRings usages={usages} />}
+      <MuseStatusCard />
+      <FiclashCard />
       <ul
         ref={setListRef}
         className={`agent-sessions__list${view === "list" ? "" : ` agent-sessions__list--${view}`}${removal && !reveal ? " agent-sessions__list--archivable" : ""}`}

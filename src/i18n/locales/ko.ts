@@ -558,6 +558,28 @@ const ko: Translations = {
       completed: (agent) => `${agent}가 차례를 마쳤습니다.`,
       failed: (agent) => `${agent} 실패`,
     },
+    muse: {
+      name: "Zeus",
+      offline: "오프라인",
+      working: "작업 중",
+      waiting: "답변 대기",
+      idle: "대기 중",
+      weeklyUsed: (used) => `주간 한도 ${used}% 사용`,
+      resetsAt: (time) => `${time} 초기화`,
+      extraTokens: (tokens) => `추가 토큰 ${tokens} 남음`,
+    },
+    ficlash: {
+      name: "FIclash",
+      offline: "오프라인",
+      rule: "규칙",
+      direct: "직접",
+      global: "글로벌",
+      delay: (ms) => `${ms}ms`,
+      settings: "FIclash 설정",
+      apiUrl: "컨트롤러 주소",
+      secret: "Secret",
+      save: "저장",
+    },
   },
   notebook: {
     calendarMarks: {

@@ -98,6 +98,9 @@ const AGENT_ROWS: Record<AgentSessionView, { height: number; gap: number }> = {
 };
 // The quota row above the list: 24 plus 6 below it (AgentQuotaRings.css).
 const AGENT_USAGE_HEIGHT = 30;
+// The Muse （宙斯） and FIclash rows above the list: 32 plus 6 below each
+// (MuseStatusCard.css, FiclashCard.css).
+const AGENT_MUSE_HEIGHT = 76;
 
 /**
  * Expanded height for the Agent page: fits up to `maxRows` sessions (shrinking to `sessionCount`
@@ -117,15 +120,15 @@ export function getAgentPageExpandedHeight(
   const usageHeight = Number(usageLines) * AGENT_USAGE_HEIGHT;
   const visibleRows = Math.max(0, sessionCount === undefined ? maxRows : Math.min(sessionCount, maxRows));
   if (visibleRows === 0) {
-    return AGENT_PAGE_CHROME_HEIGHT + usageHeight + AGENT_EMPTY_HEIGHT;
+    return AGENT_PAGE_CHROME_HEIGHT + usageHeight + AGENT_MUSE_HEIGHT + AGENT_EMPTY_HEIGHT;
   }
   if (typeof measuredListHeight === "number" && Number.isFinite(measuredListHeight) && measuredListHeight > 0) {
-    return AGENT_PAGE_CHROME_HEIGHT + usageHeight + Math.ceil(measuredListHeight);
+    return AGENT_PAGE_CHROME_HEIGHT + usageHeight + AGENT_MUSE_HEIGHT + Math.ceil(measuredListHeight);
   }
   const { height, gap } = AGENT_ROWS[view];
   // List rows can have a title and two lines of reply. Reserve the extra leading for larger text.
   const textGrowth = view === "list" ? Math.ceil(60 * Math.max(0, fontScale - 1)) : 0;
-  return AGENT_PAGE_CHROME_HEIGHT + usageHeight + visibleRows * (height + gap + textGrowth) - gap;
+  return AGENT_PAGE_CHROME_HEIGHT + usageHeight + AGENT_MUSE_HEIGHT + visibleRows * (height + gap + textGrowth) - gap;
 }
 
 /** Expanded height around an alert's one-session card, whose row measured `rowHeight`. */

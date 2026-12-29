@@ -558,6 +558,28 @@ const es: Translations = {
       completed: (agent) => `${agent} terminó su turno`,
       failed: (agent) => `${agent} falló`,
     },
+    muse: {
+      name: "Zeus",
+      offline: "Sin conexión",
+      working: "Trabajando",
+      waiting: "Esperándote",
+      idle: "Inactivo",
+      weeklyUsed: (used) => `Límite semanal usado al ${used}%`,
+      resetsAt: (time) => `Se restablece ${time}`,
+      extraTokens: (tokens) => `Quedan ${tokens} tokens extra`,
+    },
+    ficlash: {
+      name: "FIclash",
+      offline: "Sin conexión",
+      rule: "Regla",
+      direct: "Directo",
+      global: "Global",
+      delay: (ms) => `${ms}ms`,
+      settings: "Ajustes de FIclash",
+      apiUrl: "Dirección del controlador",
+      secret: "Secret",
+      save: "Guardar",
+    },
   },
   notebook: {
     calendarMarks: {

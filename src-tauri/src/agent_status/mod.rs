@@ -33,6 +33,8 @@ pub(crate) mod kimi_usage;
 mod local_agent_files;
 mod magpie;
 mod markers;
+mod ficlash;
+mod muse_status;
 mod notifications;
 mod orca;
 mod relay_credential_store;
@@ -159,6 +161,9 @@ fn read_agent_status(app: AppHandle) -> Result<AgentStatusSnapshot, String> {
         Err(_) => default_agent_status_snapshot(status_path_display),
     };
     apply_agent_running_markers(&app_dir, &mut snapshot);
+    if let Some(muse) = muse_status::muse_external_status(&app_dir) {
+        snapshot.others.push(muse);
+    }
 
     Ok(snapshot)
 }
@@ -551,6 +556,9 @@ macro_rules! tauri_commands {
     ($next:ident [$($done:tt)*] $($rest:tt)*) => {
         $next!([$($done)*
             crate::agent_status::get_agent_status,
+            crate::agent_status::muse_status::get_muse_status,
+            crate::agent_status::ficlash::get_ficlash_status,
+            crate::agent_status::ficlash::set_ficlash_mode,
             crate::agent_status::clear_agent_status,
             crate::agent_status::install_agent_status_hooks,
             crate::agent_status::get_agent_hooks_state,

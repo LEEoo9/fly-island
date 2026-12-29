@@ -558,6 +558,28 @@ const ja: Translations = {
       completed: (agent) => `${agent} はターンを終了しました`,
       failed: (agent) => `${agent} が失敗しました`,
     },
+    muse: {
+      name: "Zeus",
+      offline: "オフライン",
+      working: "作業中",
+      waiting: "返信待ち",
+      idle: "待機中",
+      weeklyUsed: (used) => `週間上限 ${used}% 使用`,
+      resetsAt: (time) => `${time} にリセット`,
+      extraTokens: (tokens) => `追加トークン残り ${tokens}`,
+    },
+    ficlash: {
+      name: "FIclash",
+      offline: "オフライン",
+      rule: "ルール",
+      direct: "直接",
+      global: "グローバル",
+      delay: (ms) => `${ms}ms`,
+      settings: "FIclash 設定",
+      apiUrl: "コントローラーアドレス",
+      secret: "Secret",
+      save: "保存",
+    },
   },
   notebook: {
     calendarMarks: {

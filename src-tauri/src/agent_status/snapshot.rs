@@ -35,6 +35,22 @@ pub(super) struct PersistedAgentStatus {
     pub(super) updated_at: i64,
 }
 
+/// A source reported outside the hooks (a plugin, the local API, or the
+/// synced Muse status file). Mirrors ExternalAgentStatus in
+/// src/features/agent-status/api.ts.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(super) struct ExternalAgentStatus {
+    pub(super) id: String,
+    pub(super) name: String,
+    pub(super) phase: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) task_id: Option<String>,
+    pub(super) updated_at: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) title: Option<String>,
+}
+
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentStatusSnapshot {
@@ -42,6 +58,7 @@ pub struct AgentStatusSnapshot {
     pub(super) claude_code: AgentTaskStatus,
     pub(super) updated_at: i64,
     pub(super) status_path: String,
+    pub(super) others: Vec<ExternalAgentStatus>,
 }
 
 pub(super) fn default_agent_phase() -> String {
@@ -54,6 +71,7 @@ pub(super) fn default_agent_status_snapshot(status_path: String) -> AgentStatusS
         claude_code: AgentTaskStatus::default(),
         updated_at: current_unix_millis(),
         status_path,
+        others: Vec::new(),
     }
 }
 
@@ -78,6 +96,7 @@ pub(super) fn agent_status_snapshot_from_persisted(
             current_unix_millis()
         },
         status_path,
+        others: Vec::new(),
     }
 }
 
